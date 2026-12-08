@@ -1,0 +1,16 @@
+date,year,month,month_name,iso_year,iso_week,weekday_num,weekday_name,is_weekend
+2026-12-01,2026,12,December,2026,49,2,Tuesday,False
+2026-12-02,2026,12,December,2026,49,3,Wednesday,False
+2026-12-03,2026,12,December,2026,49,4,Thursday,False
+2026-12-04,2026,12,December,2026,49,5,Friday,False
+2026-12-05,2026,12,December,2026,49,6,Saturday,True
+2026-12-06,2026,12,December,2026,49,7,Sunday,True
+2026-12-07,2026,12,December,2026,50,1,Monday,False
+2026-12-08,2026,12,December,2026,50,2,Tuesday,False
+2026-12-09,2026,12,December,2026,50,3,Wednesday,False
+2026-12-10,2026,12,December,2026,50,4,Thursday,False
+2026-12-11,2026,12,December,2026,50,5,Friday,False
+2026-12-12,2026,12,December,2026,50,6,Saturday,True
+2026-12-13,2026,12,December,2026,50,7,Sunday,True
+2026-12-14,2026,12,December,2026,51,1,Monday,False
+2026-12-15,2026,12,December,2026,51,2,Tuesday,False

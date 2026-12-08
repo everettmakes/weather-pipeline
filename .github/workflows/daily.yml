@@ -1,0 +1,83 @@
+name: Daily pipeline
+
+on:
+  schedule:
+    - cron: "0 5 * * *" # 05:00 UTC; GitHub often starts scheduled runs late
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+permissions:
+  contents: write # commit data
+  issues: write # open an issue on failure
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FAILURE_REPORT: failure.md
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Extract (API -> bronze)
+        id: extract
+        run: uv run python src/run.py extract
+
+      - name: Transform (silver -> quality checks -> gold)
+        id: transform
+        run: uv run python src/run.py transform
+
+      # Bronze is always committed: a day's forecast snapshot can't be fetched again later.
+      # Silver and gold are committed only when the quality checks passed.
+      - name: Commit data
+        if: always() && steps.extract.outcome != 'skipped'
+        env:
+          TRANSFORM_OK: ${{ steps.transform.outcome == 'success' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/bronze
+          if [ "$TRANSFORM_OK" = "true" ]; then git add data/silver data/gold; fi
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+            exit 0
+          fi
+          if [ "$TRANSFORM_OK" = "true" ]; then
+            msg="Daily data: $(TZ=Europe/London date +%F)"
+          else
+            msg="Daily data: $(TZ=Europe/London date +%F) (bronze only, checks failed)"
+          fi
+          git commit -m "$msg"
+          git pull --rebase
+          git push
+
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Daily pipeline failed"
+          {
+            echo "Run: $RUN_URL"
+            echo
+            if [ -f "$FAILURE_REPORT" ]; then
+              cat "$FAILURE_REPORT"
+            else
+              echo "A step failed outside extract and the quality checks. See the run log."
+            fi
+          } > issue.md
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file issue.md
+          else
+            gh issue create --title "$title" --body-file issue.md
+          fi
