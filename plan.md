@@ -118,7 +118,7 @@ weather-pipeline/
 | date | date | |
 | temp_max_c | float | |
 | temp_min_c | float | |
-| rain_mm | float | |
+| rain_mm | float | from `precipitation_sum` (`rain_sum` leaves out showers) |
 | sunshine_hours | float | converted from seconds |
 | last_updated_run | date | latest run that reported this date |
 
