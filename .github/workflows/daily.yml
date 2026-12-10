@@ -2,7 +2,11 @@ name: Daily pipeline
 
 on:
   schedule:
-    - cron: "17 5 * * *" # 05:17 UTC: off the hour, when GitHub drops and delays fewer scheduled runs
+    # GitHub sometimes drops scheduled runs, so there are two chances a day.
+    # Off the hour, when fewer runs are dropped. A second run on the same day is
+    # harmless: extract skips existing files and there's nothing new to commit.
+    - cron: "17 5 * * *" # 05:17 UTC
+    - cron: "43 9 * * *" # 09:43 UTC, backup
   workflow_dispatch: # allows a manual run from the Actions tab
 
 permissions:
