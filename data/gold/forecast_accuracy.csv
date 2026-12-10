@@ -1,1 +1,6 @@
 city,lead_days,temp_max_mae_c,temp_max_bias_c,rain_mae_mm,forecasts_compared
+Bristol,1,0.0,0.0,0.0,1
+Cardiff,1,0.3,0.3,0.0,1
+Edinburgh,1,0.5,-0.5,0.2,1
+London,1,0.3,-0.3,0.2,1
+Manchester,1,0.2,0.2,2.0,1
