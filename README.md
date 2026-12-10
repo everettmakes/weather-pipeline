@@ -32,6 +32,8 @@ uv run pytest                             # unit tests + quality checks
 
 The freshness check fails if today's extract hasn't run yet.
 
+History before the first daily run (1 Jan to 30 Nov 2026) was loaded once with `uv run python src/backfill.py` into `data/bronze_backfill/`. Silver reads it as observations only.
+
 ## Daily schedule
 
 `.github/workflows/daily.yml` runs at 05:00 UTC (and on demand from the Actions tab):

@@ -108,6 +108,7 @@ weather-pipeline/
 - Filename carries the run date: `data/bronze/2026-12-08/bristol.json`.
 - **Never edited or deleted.** If a later step breaks, rebuild from here.
 - **Always committed**, even when a later step or quality check fails (see section 6).
+- **Backfill:** `src/backfill.py` loaded 1 Jan to 30 Nov 2026 once from Open-Meteo's historical forecast API (the same model data as the daily `past_days` values) into `data/bronze_backfill/<start>_<end>/<city>.json`. Silver treats each backfill as a run on the day after its end date, so it only adds observations, and a daily run reporting the same day always wins.
 
 ### Silver
 **observations.csv**: dates before the run date only
@@ -186,6 +187,6 @@ weather-pipeline/
 
 ## 9. Stretch goals (later)
 
-1. **Backfill and better actuals:** load a year of history from the archive endpoint, and consider using it as the source of actuals for forecast accuracy.
+1. **Better actuals:** consider the archive (ERA5) endpoint as the source of actuals for forecast accuracy. (History from 1 Jan 2026 is already backfilled; see section 5.)
 2. **Join a second source:** Wikipedia page views of UK TV shows against rain, to test whether rainy days drive TV interest.
 3. **Portfolio:** a README with the architecture diagram and a screenshot of the report.

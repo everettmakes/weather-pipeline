@@ -83,6 +83,31 @@ def test_forecast_accuracy_error(tmp_path):
     assert row["forecasts_compared"] == 1
 
 
+def test_backfill_is_observations_only_and_daily_runs_win(tmp_path):
+    cities = tmp_path / "cities.json"
+    cities.write_text(json.dumps(CITIES))
+    bronze = tmp_path / "bronze"
+    write_run(bronze, date(2026, 1, 10), [5, 6, 7, 8, 9])  # actuals 8-9 Jan
+    # Backfill 6-9 Jan, overlapping the daily run's 8-9 Jan with different values.
+    days = [date(2026, 1, 6) + timedelta(days=i) for i in range(4)]
+    body = {"daily": {
+        "time": [d.isoformat() for d in days],
+        "temperature_2m_max": [1, 2, 99, 99],
+        "temperature_2m_min": [0, 0, 0, 0],
+        "precipitation_sum": [0, 0, 0, 0],
+        "sunshine_duration": [0, 0, 0, 0],
+    }}
+    path = tmp_path / "bronze_backfill" / "2026-01-06_2026-01-09" / "bristol.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(body))
+
+    raw = silver.read_bronze(bronze, cities)
+    obs = silver.build_observations(raw)
+    assert list(obs["temp_max_c"]) == [1, 2, 5, 6]  # 6-7 Jan from backfill, 8-9 Jan from the daily run
+    fc = silver.build_forecasts(raw)
+    assert (fc["run_date"] == pd.Timestamp("2026-01-10")).all()  # backfill adds no forecasts
+
+
 def test_rolling_average_needs_full_week():
     dates = pd.date_range("2026-01-01", periods=8)
     obs = pd.DataFrame(
