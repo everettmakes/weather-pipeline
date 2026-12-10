@@ -36,7 +36,7 @@ History before the first daily run (1 Jan to 30 Nov 2026) was loaded once with `
 
 ## Daily schedule
 
-`.github/workflows/daily.yml` runs at 05:00 UTC (and on demand from the Actions tab):
+`.github/workflows/daily.yml` runs at 05:17 UTC (and on demand from the Actions tab):
 
 1. Extracts today's data into bronze.
 2. Builds silver, runs the quality checks, and builds gold if they pass.
