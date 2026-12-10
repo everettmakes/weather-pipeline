@@ -32,7 +32,7 @@ uv run pytest                             # unit tests + quality checks
 
 The freshness check fails if today's extract hasn't run yet.
 
-History before the first daily run (1 Jan to 30 Nov 2026) was loaded once with `uv run python src/backfill.py` into `data/bronze_backfill/`. Silver reads it as observations only.
+History before the first daily run (1 Jan to 30 Nov 2026) was loaded once with `uv run python src/backfill.py`. It sits in `data/bronze/` in the same layout as the daily runs (folders 2026-01-08 to 2026-12-01), with actuals only and a `_backfill` key in each file.
 
 ## Daily schedule
 

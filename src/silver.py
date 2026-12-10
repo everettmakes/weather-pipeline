@@ -1,7 +1,8 @@
 """Silver: bronze JSON -> data/silver/observations.csv and data/silver/forecasts.csv.
 
-Rebuilt from all of bronze (and any one-time backfills in data/bronze_backfill/)
-on every run, so silver can always be regenerated.
+Rebuilt from all of bronze on every run, so silver can always be regenerated.
+Backfilled history (src/backfill.py) sits in bronze in the same layout and is
+read the same way; it has no forecast days, so it only adds observations.
 
 - observations: dates before each run's date. One row per city + date; the
   most recent run wins, because Open-Meteo revises recent days.
@@ -15,7 +16,7 @@ Usage:
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -37,27 +38,12 @@ OBSERVATION_COLUMNS = [
 FORECAST_COLUMNS = ["run_date", "city", "target_date", "lead_days", "temp_max_c", "rain_mm"]
 
 
-def bronze_files(bronze_dir: Path) -> list[tuple[Path, date, bool]]:
-    """Every bronze file with the run date it counts as, and whether it is a backfill.
-
-    Daily runs: data/bronze/<run_date>/<city>.json.
-    Backfills:  data/bronze_backfill/<start>_<end>/<city>.json, counted as a run
-    on the day after <end>, so every backfilled day is an observation and any
-    daily run reporting the same day wins, even one on that same date.
-    """
-    files = [(p, date.fromisoformat(p.parent.name), False) for p in sorted(bronze_dir.glob("*/*.json"))]
-    backfill_dir = bronze_dir.parent / "bronze_backfill"
-    for p in sorted(backfill_dir.glob("*/*.json")):
-        end = date.fromisoformat(p.parent.name.split("_")[1])
-        files.append((p, end + timedelta(days=1), True))
-    return files
-
-
 def read_bronze(bronze_dir: Path = BRONZE_DIR, cities_file: Path = CITIES_FILE) -> pd.DataFrame:
     """Flatten every bronze file into one row per run + city + date."""
     names = {c["slug"]: c["name"] for c in json.loads(cities_file.read_text())}
     frames = []
-    for path, run_date, is_backfill in bronze_files(bronze_dir):
+    for path in sorted(bronze_dir.glob("*/*.json")):
+        run_date = date.fromisoformat(path.parent.name)
         if path.stem not in names:
             raise ValueError(f"{path}: city '{path.stem}' is not in {cities_file.name}")
         daily = json.loads(path.read_bytes())["daily"]
@@ -65,7 +51,6 @@ def read_bronze(bronze_dir: Path = BRONZE_DIR, cities_file: Path = CITIES_FILE) 
             pd.DataFrame(
                 {
                     "run_date": pd.Timestamp(run_date),
-                    "is_backfill": is_backfill,
                     "city": names[path.stem],
                     "date": pd.to_datetime(daily["time"]),
                     "temp_max_c": pd.to_numeric(pd.Series(daily["temperature_2m_max"], dtype="float64")),
@@ -82,9 +67,7 @@ def read_bronze(bronze_dir: Path = BRONZE_DIR, cities_file: Path = CITIES_FILE) 
 
 def build_observations(raw: pd.DataFrame) -> pd.DataFrame:
     past = raw[raw["date"] < raw["run_date"]]
-    # Latest run wins; on a tie a daily run beats a backfill.
-    ordered = past.sort_values(["run_date", "is_backfill"], ascending=[True, False], kind="stable")
-    latest = ordered.drop_duplicates(["city", "date"], keep="last")
+    latest = past.sort_values("run_date").drop_duplicates(["city", "date"], keep="last")
     obs = latest.rename(columns={"run_date": "last_updated_run"})[OBSERVATION_COLUMNS]
     return obs.sort_values(["city", "date"]).reset_index(drop=True)
 

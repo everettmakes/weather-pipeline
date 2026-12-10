@@ -83,29 +83,33 @@ def test_forecast_accuracy_error(tmp_path):
     assert row["forecasts_compared"] == 1
 
 
-def test_backfill_is_observations_only_and_daily_runs_win(tmp_path):
-    cities = tmp_path / "cities.json"
-    cities.write_text(json.dumps(CITIES))
-    bronze = tmp_path / "bronze"
-    write_run(bronze, date(2026, 1, 10), [5, 6, 7, 8, 9])  # actuals 8-9 Jan
-    # Backfill 6-9 Jan, overlapping the daily run's 8-9 Jan with different values.
-    days = [date(2026, 1, 6) + timedelta(days=i) for i in range(4)]
-    body = {"daily": {
-        "time": [d.isoformat() for d in days],
-        "temperature_2m_max": [1, 2, 99, 99],
-        "temperature_2m_min": [0, 0, 0, 0],
-        "precipitation_sum": [0, 0, 0, 0],
-        "sunshine_duration": [0, 0, 0, 0],
-    }}
-    path = tmp_path / "bronze_backfill" / "2026-01-06_2026-01-09" / "bristol.json"
-    path.parent.mkdir(parents=True)
-    path.write_text(json.dumps(body))
+def test_backfill_splits_into_daily_runs_with_no_forecasts():
+    import backfill
 
-    raw = silver.read_bronze(bronze, cities)
-    obs = silver.build_observations(raw)
-    assert list(obs["temp_max_c"]) == [1, 2, 5, 6]  # 6-7 Jan from backfill, 8-9 Jan from the daily run
-    fc = silver.build_forecasts(raw)
-    assert (fc["run_date"] == pd.Timestamp("2026-01-10")).all()  # backfill adds no forecasts
+    start, end = date(2026, 1, 1), date(2026, 1, 10)
+    days = [start + timedelta(days=i) for i in range(10)]
+    response = {
+        "latitude": 51.45,
+        "generationtime_ms": 1.0,
+        "daily": {
+            "time": [d.isoformat() for d in days],
+            "temperature_2m_max": [float(d.day) for d in days],
+            "temperature_2m_min": [0.0] * 10,
+            "precipitation_sum": [0.0] * 10,
+            "sunshine_duration": [0.0] * 10,
+        },
+    }
+    runs = backfill.split_into_runs(response, start, end, "2026-12-10T00:00:00+00:00")
+    # First simulated run is 8 Jan (covering 1-7 Jan); last is 11 Jan (covering 4-10 Jan).
+    assert list(runs) == [date(2026, 1, 8), date(2026, 1, 9), date(2026, 1, 10), date(2026, 1, 11)]
+    first = runs[date(2026, 1, 8)]
+    assert first["daily"]["time"] == [f"2026-01-0{d}" for d in range(1, 8)]
+    assert first["daily"]["temperature_2m_max"] == [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]
+    assert first["latitude"] == 51.45 and "generationtime_ms" not in first
+    assert "_backfill" in first
+    # Every day is before its run date: backfilled files never add forecasts.
+    for run_date, body in runs.items():
+        assert all(date.fromisoformat(t) < run_date for t in body["daily"]["time"])
 
 
 def test_rolling_average_needs_full_week():

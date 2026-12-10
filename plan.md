@@ -108,7 +108,7 @@ weather-pipeline/
 - Filename carries the run date: `data/bronze/2026-12-08/bristol.json`.
 - **Never edited or deleted.** If a later step breaks, rebuild from here.
 - **Always committed**, even when a later step or quality check fails (see section 6).
-- **Backfill:** `src/backfill.py` loaded 1 Jan to 30 Nov 2026 once from Open-Meteo's historical forecast API (the same model data as the daily `past_days` values) into `data/bronze_backfill/<start>_<end>/<city>.json`. Silver treats each backfill as a run on the day after its end date, so it only adds observations, and a daily run reporting the same day always wins.
+- **Backfill:** `src/backfill.py` loaded 1 Jan to 30 Nov 2026 once from Open-Meteo's historical forecast API (the same model data as the daily `past_days` values) and wrote it into bronze in the daily layout: one file per city per simulated run from 8 Jan to 1 Dec, each holding the 7 days before that run. Backfilled files have no forecast days (past forecasts can't be recovered, and faking them would make accuracy look perfect) and carry a `_backfill` key saying where they came from.
 
 ### Silver
 **observations.csv**: dates before the run date only
