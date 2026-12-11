@@ -35,8 +35,10 @@ jobs:
         id: extract
         run: uv run python src/run.py extract
 
-      - name: Transform (silver -> quality checks -> gold)
+      - name: Transform (silver -> quality checks -> gold -> summary)
         id: transform
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # optional: without it the summary is a template sentence
         run: uv run python src/run.py transform
 
       # Bronze is always committed: a day's forecast snapshot can't be fetched again later.

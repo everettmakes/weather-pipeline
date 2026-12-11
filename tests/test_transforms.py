@@ -140,3 +140,31 @@ def test_checks_catch_bad_data(raw):
     # Completeness compares against the real config's 5 cities, so 1 city fails it.
     assert "Completeness" in failures
     assert "Freshness" not in failures
+
+
+def test_summary_grounding_check():
+    import summary
+
+    facts = "Warmest: London (12.3 °C). Wettest: Manchester (6.9 mm). Date: Thursday 10 December 2026"
+    assert summary.is_grounded("London led at 12.3 °C, with 6.9 mm in Manchester on the 10th.", facts)
+    assert summary.is_grounded("Highs of around 12 °C.", facts)  # rounded whole numbers are fine
+    assert not summary.is_grounded("London hit 14.2 °C.", facts)  # invented number
+
+
+def test_summary_falls_back_to_template_without_key(tmp_path, monkeypatch):
+    import summary
+
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    pd.DataFrame({
+        "city": ["Bristol", "London"],
+        "date": ["2026-12-10", "2026-12-10"],
+        "temp_max_c": [12.3, 12.4],
+        "temp_min_c": [6.0, 7.0],
+        "rain_mm": [0.6, 2.0],
+        "sunshine_hours": [1.0, 2.0],
+    }).to_csv(tmp_path / "daily_weather.csv", index=False)
+    pd.DataFrame({"city": ["Bristol", "London"], "change_c": [0.5, -0.1]}).to_csv(tmp_path / "city_summary.csv", index=False)
+    out = summary.main(tmp_path)
+    assert out.loc[0, "source"] == "template"
+    assert out.loc[0, "summary"] == ("On Thursday 10 December, London was the warmest city at 12.4 °C "
+                                     "and London the wettest with 2.0 mm of rain.")

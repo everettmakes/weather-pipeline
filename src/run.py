@@ -19,6 +19,7 @@ from pathlib import Path
 import extract
 import gold
 import silver
+import summary
 from quality import run_checks
 
 
@@ -48,6 +49,10 @@ def run_transform() -> bool:
         return False
     print("quality checks: all passed")
     gold.main()
+    try:
+        summary.main()  # falls back to a template sentence on API problems
+    except Exception as e:  # the summary is a nice-to-have: never block the data
+        print(f"summary: skipped ({type(e).__name__}: {e})", file=sys.stderr)
     return True
 
 

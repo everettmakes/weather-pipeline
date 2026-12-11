@@ -13,7 +13,8 @@ SILVER  observations.csv, forecasts.csv
    │  src/quality.py (5 checks; gold is only rebuilt if they pass)
    │  src/gold.py
    ▼
-GOLD    daily_weather.csv, forecast_accuracy.csv, city_summary.csv, dim_date.csv
+GOLD    daily_weather.csv, forecast_accuracy.csv, city_summary.csv, dim_date.csv,
+        daily_summary.csv (a short note on yesterday, written by Gemini)
    │  raw GitHub links
    ▼
 POWER BI
@@ -33,6 +34,10 @@ uv run pytest                             # unit tests + quality checks
 The freshness check fails if today's extract hasn't run yet.
 
 History before the first daily run (1 Jan to 30 Nov 2026) was loaded once with `uv run python src/backfill.py`. It sits in `data/bronze/` in the same layout as the daily runs (folders 2026-01-08 to 2026-12-01), with actuals only and a `_backfill` key in each file.
+
+## Daily summary (optional AI step)
+
+`src/summary.py` writes `data/gold/daily_summary.csv`: two or three sentences on yesterday's weather. With a `GEMINI_API_KEY` repository secret it asks Google's Gemini API to write them from the day's numbers, and rejects any reply that mentions a number not in those facts. Without a key, or if the call fails, it writes a plain template sentence instead. Set `GEMINI_MODEL` to change the model (default `gemini-flash-latest`).
 
 ## Daily schedule
 
