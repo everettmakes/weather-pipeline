@@ -8,8 +8,8 @@
 ![Power BI](https://img.shields.io/badge/report-Power%20BI-F2C811?logo=powerbi&logoColor=black)
 ![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
 
-<!-- REPORT SCREENSHOT: save a clean screenshot as docs/report.png, then uncomment the next line -->
-<!-- ![UK Weather report in Power BI](docs/report.png) -->
+![UK Weather report in Power BI](docs/report.png)
+<p align="center"><sub>The Power BI report: period buttons, multi-city filter, daily max temperatures, 7-day rain and an AI summary of yesterday.</sub></p>
 
 <!-- REPORT LINK: paste the Power BI "Publish to web" link here, then uncomment -->
 <!-- **[→ Open the live report](PASTE-LINK-HERE)** -->
