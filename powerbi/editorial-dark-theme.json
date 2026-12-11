@@ -17,99 +17,314 @@
   "foregroundNeutralTertiary": "#8E939B",
   "backgroundLight": "#30333A",
   "backgroundNeutral": "#3A3D44",
+  "hyperlink": "#A3A7AE",
+  "visitedHyperlink": "#A3A7AE",
   "textClasses": {
-    "callout": { "fontSize": 24, "fontFace": "Georgia", "color": "#EDEBE6" },
-    "title": { "fontSize": 13, "fontFace": "Georgia", "color": "#EDEBE6" },
-    "header": { "fontSize": 12, "fontFace": "Georgia", "color": "#EDEBE6" },
-    "label": { "fontSize": 9, "fontFace": "Consolas", "color": "#A3A7AE" }
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Georgia",
+      "color": "#EDEBE6"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Georgia",
+      "color": "#EDEBE6"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Georgia",
+      "color": "#EDEBE6"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Consolas",
+      "color": "#A3A7AE"
+    }
   },
   "visualStyles": {
     "*": {
       "*": {
-        "background": [{ "show": true, "color": { "solid": { "color": "#2A2C31" } }, "transparency": 0 }],
-        "border": [{ "show": true, "color": { "solid": { "color": "#3A3D44" } }, "radius": 10 }],
-        "dropShadow": [{ "show": false }],
-        "padding": [{ "top": 14, "bottom": 14, "left": 16, "right": 16 }],
-        "visualHeader": [{
-          "background": { "solid": { "color": "#2A2C31" } },
-          "foreground": { "solid": { "color": "#8E939B" } },
-          "transparency": 0
-        }],
-        "title": [{ "fontColor": { "solid": { "color": "#EDEBE6" } }, "fontSize": 13, "fontFamily": "Georgia" }],
-        "subTitle": [{ "show": false }],
-        "categoryAxis": [{
-          "gridlineShow": false,
-          "showAxisTitle": false,
-          "labelColor": { "solid": { "color": "#A3A7AE" } },
-          "fontFamily": "Consolas",
-          "fontSize": 9
-        }],
-        "valueAxis": [{
-          "gridlineShow": true,
-          "gridlineColor": { "solid": { "color": "#363940" } },
-          "gridlineThickness": 1,
-          "showAxisTitle": false,
-          "labelColor": { "solid": { "color": "#8E939B" } },
-          "fontFamily": "Consolas",
-          "fontSize": 9
-        }],
-        "legend": [{
-          "position": "Top",
-          "labelColor": { "solid": { "color": "#C9CCD1" } },
-          "fontFamily": "Consolas",
-          "fontSize": 9
-        }],
-        "labels": [{
-          "color": { "solid": { "color": "#C9CCD1" } },
-          "fontFamily": "Consolas",
-          "fontSize": 9
-        }]
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2A2C31"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#3A3D44"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 14,
+            "bottom": 14,
+            "left": 16,
+            "right": 16
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": {
+              "solid": {
+                "color": "#2A2C31"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#8E939B"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#EDEBE6"
+              }
+            },
+            "fontSize": 13,
+            "fontFamily": "Georgia"
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "gridlineShow": false,
+            "showAxisTitle": false,
+            "labelColor": {
+              "solid": {
+                "color": "#A3A7AE"
+              }
+            },
+            "fontFamily": "Consolas",
+            "fontSize": 9
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineShow": true,
+            "gridlineColor": {
+              "solid": {
+                "color": "#363940"
+              }
+            },
+            "gridlineThickness": 1,
+            "showAxisTitle": false,
+            "labelColor": {
+              "solid": {
+                "color": "#8E939B"
+              }
+            },
+            "fontFamily": "Consolas",
+            "fontSize": 9
+          }
+        ],
+        "legend": [
+          {
+            "position": "Top",
+            "labelColor": {
+              "solid": {
+                "color": "#C9CCD1"
+              }
+            },
+            "fontFamily": "Consolas",
+            "fontSize": 9
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#C9CCD1"
+              }
+            },
+            "fontFamily": "Consolas",
+            "fontSize": 9
+          }
+        ]
       }
     },
     "page": {
       "*": {
-        "background": [{ "color": { "solid": { "color": "#1A1B1E" } }, "transparency": 0 }],
-        "outspace": [{ "color": { "solid": { "color": "#141517" } }, "transparency": 0 }]
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#1A1B1E"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#141517"
+              }
+            },
+            "transparency": 0
+          }
+        ]
       }
     },
     "card": {
       "*": {
-        "labels": [{ "color": { "solid": { "color": "#EDEBE6" } }, "fontSize": 22, "fontFamily": "Georgia" }],
-        "categoryLabels": [{ "color": { "solid": { "color": "#8E939B" } }, "fontSize": 8, "fontFamily": "Consolas" }]
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EDEBE6"
+              }
+            },
+            "fontSize": 22,
+            "fontFamily": "Georgia"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#8E939B"
+              }
+            },
+            "fontSize": 8,
+            "fontFamily": "Consolas"
+          }
+        ]
       }
     },
     "clusteredBarChart": {
       "*": {
-        "dataPoint": [{ "defaultColor": { "solid": { "color": "#8B7CF6" } } }],
-        "valueAxis": [{ "show": false, "gridlineShow": false }],
-        "categoryAxis": [{ "maxMarginFactor": 40 }],
-        "labels": [{ "show": true, "labelPosition": "OutsideEnd" }]
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#8B7CF6"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": false,
+            "gridlineShow": false
+          }
+        ],
+        "categoryAxis": [
+          {
+            "maxMarginFactor": 40
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "labelPosition": "OutsideEnd"
+          }
+        ]
       }
     },
     "clusteredColumnChart": {
       "*": {
-        "dataPoint": [{ "defaultColor": { "solid": { "color": "#8B7CF6" } } }],
-        "valueAxis": [{ "show": false, "gridlineShow": false }],
-        "labels": [{ "show": true, "labelPosition": "OutsideEnd" }]
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#8B7CF6"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": false,
+            "gridlineShow": false
+          }
+        ],
+        "labels": [
+          {
+            "show": true,
+            "labelPosition": "OutsideEnd"
+          }
+        ]
       }
     },
     "slicer": {
       "*": {
-        "background": [{ "show": false }],
-        "border": [{ "show": false }],
-        "header": [{ "fontColor": { "solid": { "color": "#8E939B" } }, "fontSize": 9, "fontFamily": "Consolas" }],
-        "items": [{
-          "fontColor": { "solid": { "color": "#EDEBE6" } },
-          "background": { "solid": { "color": "#1A1B1E" } },
-          "fontFamily": "Consolas",
-          "fontSize": 10
-        }]
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#8E939B"
+              }
+            },
+            "fontSize": 9,
+            "fontFamily": "Consolas"
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#EDEBE6"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#1A1B1E"
+              }
+            },
+            "fontFamily": "Consolas",
+            "fontSize": 10
+          }
+        ]
       }
     },
     "textbox": {
       "*": {
-        "background": [{ "show": false }],
-        "border": [{ "show": false }]
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
       }
     }
   }
