@@ -1,0 +1,92 @@
+{
+  "name": "Editorial Dark",
+  "dataColors": [
+    "#2FA8D8",
+    "#8B7CF6",
+    "#1AA88C",
+    "#C98F24",
+    "#DD6A9C",
+    "#6B7FD7",
+    "#4FB3A9",
+    "#8F8B85"
+  ],
+  "background": "#121110",
+  "foreground": "#EDEBE6",
+  "tableAccent": "#8B7CF6",
+  "foregroundNeutralSecondary": "#A8A49C",
+  "foregroundNeutralTertiary": "#6E6B66",
+  "backgroundLight": "#1C1B19",
+  "backgroundNeutral": "#2A2826",
+  "textClasses": {
+    "callout": { "fontSize": 24, "fontFace": "Georgia", "color": "#EDEBE6" },
+    "title": { "fontSize": 14, "fontFace": "Georgia", "color": "#EDEBE6" },
+    "header": { "fontSize": 12, "fontFace": "Georgia", "color": "#EDEBE6" },
+    "label": { "fontSize": 9, "fontFace": "Consolas", "color": "#A8A49C" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }],
+        "dropShadow": [{ "show": false }],
+        "visualHeader": [{
+          "background": { "solid": { "color": "#121110" } },
+          "foreground": { "solid": { "color": "#6E6B66" } },
+          "transparency": 0
+        }],
+        "title": [{ "fontColor": { "solid": { "color": "#EDEBE6" } }, "fontSize": 14, "fontFamily": "Georgia" }],
+        "subTitle": [{ "show": false }],
+        "categoryAxis": [{
+          "gridlineShow": false,
+          "showAxisTitle": false,
+          "labelColor": { "solid": { "color": "#A8A49C" } },
+          "fontFamily": "Consolas",
+          "fontSize": 9
+        }],
+        "valueAxis": [{
+          "gridlineShow": true,
+          "gridlineColor": { "solid": { "color": "#2A2826" } },
+          "gridlineThickness": 1,
+          "showAxisTitle": false,
+          "labelColor": { "solid": { "color": "#8F8B85" } },
+          "fontFamily": "Consolas",
+          "fontSize": 9
+        }],
+        "legend": [{
+          "position": "Top",
+          "labelColor": { "solid": { "color": "#C9C5BD" } },
+          "fontFamily": "Consolas",
+          "fontSize": 9
+        }],
+        "labels": [{
+          "color": { "solid": { "color": "#C9C5BD" } },
+          "fontFamily": "Consolas",
+          "fontSize": 9
+        }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#121110" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#0C0B0A" } }, "transparency": 0 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#EDEBE6" } }, "fontSize": 22, "fontFamily": "Georgia" }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#8F8B85" } }, "fontSize": 8, "fontFamily": "Consolas" }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "fontColor": { "solid": { "color": "#8F8B85" } }, "fontSize": 9, "fontFamily": "Consolas" }],
+        "items": [{
+          "fontColor": { "solid": { "color": "#EDEBE6" } },
+          "background": { "solid": { "color": "#121110" } },
+          "fontFamily": "Consolas",
+          "fontSize": 10
+        }]
+      }
+    }
+  }
+}
