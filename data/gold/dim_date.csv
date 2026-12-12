@@ -351,3 +351,4 @@ date,year,month,month_name,iso_year,iso_week,weekday_num,weekday_name,is_weekend
 2026-12-16,2026,12,December,2026,51,3,Wednesday,False
 2026-12-17,2026,12,December,2026,51,4,Thursday,False
 2026-12-18,2026,12,December,2026,51,5,Friday,False
+2026-12-19,2026,12,December,2026,51,6,Saturday,True
